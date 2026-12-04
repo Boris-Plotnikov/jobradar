@@ -38,6 +38,16 @@ export default function SettingsPage() {
     }
   };
 
+  const toggleDailySearch = async () => {
+    try {
+      const next = await api<Settings>("/api/settings/daily-search", { method: "PUT", body: { enabled: !settings.dailySearch } });
+      setSettings({ ...settings, dailySearch: next.dailySearch });
+      showToast(next.dailySearch ? "Daily search switched on" : "Daily search paused");
+    } catch (err) {
+      showToast((err as Error).message);
+    }
+  };
+
   const area = (key: keyof Settings, label: string, hint: string, rows = 6) => (
     <div>
       <label className="label">{label}</label>
@@ -50,6 +60,26 @@ export default function SettingsPage() {
     <div className="space-y-6">
       {toast}
       <PageHeader title="Settings" subtitle="What to look for. After changing the rules, re-check already collected vacancies." />
+      <div className="card flex items-center gap-4 p-6">
+        <div className="flex-1">
+          <div className="font-semibold">Daily search</div>
+          <p className="mt-1 text-sm text-muted">
+            {settings.dailySearch
+              ? "Every morning new jobs are collected and scored with AI."
+              : "Paused: no collection and no AI costs. The feed, letters and the board keep working."}
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={settings.dailySearch}
+          aria-label="Daily search"
+          onClick={toggleDailySearch}
+          className={`relative h-7 w-12 shrink-0 rounded-full transition ${settings.dailySearch ? "bg-brand" : "bg-slate-300"}`}
+        >
+          <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${settings.dailySearch ? "left-6" : "left-1"}`} />
+        </button>
+      </div>
       <form onSubmit={save} className="card space-y-5 p-6">
         {area("resumeText", "CV (plain text)", "The AI compares every vacancy with this text and uses it for cover letters.", 12)}
         <div className="grid gap-5 md:grid-cols-2">

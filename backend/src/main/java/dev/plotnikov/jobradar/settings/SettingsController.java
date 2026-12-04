@@ -26,4 +26,11 @@ public class SettingsController {
     public SettingsDto update(@Valid @RequestBody SettingsDto dto) {
         return SettingsDto.from(service.update(dto));
     }
+
+    public record DailySearch(boolean enabled) {}
+
+    @PutMapping("/daily-search")
+    public SettingsDto dailySearch(@RequestBody DailySearch body) {
+        return SettingsDto.from(service.setDailySearch(body.enabled()));
+    }
 }

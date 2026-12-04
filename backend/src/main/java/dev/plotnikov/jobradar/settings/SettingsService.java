@@ -36,4 +36,12 @@ public class SettingsService {
         s.setUpdatedAt(Instant.now(clock));
         return repository.save(s);
     }
+
+    @Transactional
+    public Settings setDailySearch(boolean enabled) {
+        Settings s = get();
+        s.setDailySearch(enabled);
+        s.setUpdatedAt(Instant.now(clock));
+        return repository.save(s);
+    }
 }

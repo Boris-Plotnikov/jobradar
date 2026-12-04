@@ -159,6 +159,20 @@ class ApiFlowTest {
     }
 
     @Test
+    void dailySearchCanBeSwitchedOffAndOn() throws Exception {
+        mvc.perform(put("/api/settings/daily-search").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"enabled\":false}"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(put("/api/settings/daily-search").with(user("boris")).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":false}"))
+                .andExpect(jsonPath("$.dailySearch").value(false));
+        mvc.perform(get("/api/settings").with(user("boris"))).andExpect(jsonPath("$.dailySearch").value(false));
+        mvc.perform(put("/api/settings/daily-search").with(user("boris")).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":true}"))
+                .andExpect(jsonPath("$.dailySearch").value(true));
+    }
+
+    @Test
     void feedFiltersAndInsights() throws Exception {
         mvc.perform(get("/api/vacancies").param("country", "DE").with(user("boris")))
                 .andExpect(jsonPath("$.content", hasSize(0)));

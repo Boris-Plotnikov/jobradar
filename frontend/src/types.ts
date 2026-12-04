@@ -80,6 +80,7 @@ export interface Settings {
   minScore: number;
   digestHour: number;
   remoteOnly: boolean;
+  dailySearch: boolean;
 }
 
 export interface NamedCount {

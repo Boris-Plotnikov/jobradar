@@ -35,6 +35,7 @@ public class Settings {
     private int minScore;
     private int digestHour;
     private boolean remoteOnly;
+    private boolean dailySearch = true;
     private Instant updatedAt;
 
     public static List<String> lines(String text) {
@@ -67,6 +68,8 @@ public class Settings {
     public void setDigestHour(int digestHour) { this.digestHour = digestHour; }
     public boolean isRemoteOnly() { return remoteOnly; }
     public void setRemoteOnly(boolean remoteOnly) { this.remoteOnly = remoteOnly; }
+    public boolean isDailySearch() { return dailySearch; }
+    public void setDailySearch(boolean dailySearch) { this.dailySearch = dailySearch; }
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
 }

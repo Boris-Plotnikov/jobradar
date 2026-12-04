@@ -124,11 +124,14 @@
       "title": "Search settings",
       "summary": "CV, directions, countries and keywords. After a change, the last 30 days are filtered again with the new rules.",
       "routes": ["/settings"],
-      "endpoints": ["GET /api/settings", "PUT /api/settings"],
+      "endpoints": ["GET /api/settings", "PUT /api/settings", "PUT /api/settings/daily-search"],
       "steps": [
         { "layer": "Controller", "file": "main/java/dev/plotnikov/jobradar/settings/SettingsController.java", "symbol": "method:update", "note": "Bean Validation on the request body." },
         { "layer": "Service", "file": "main/java/dev/plotnikov/jobradar/settings/SettingsService.java", "symbol": "method:update", "note": "" },
-        { "layer": "Service", "file": "main/java/dev/plotnikov/jobradar/pipeline/PipelineService.java", "symbol": "method:reapplyFilters", "note": "AI scores are kept to save money; keyword scores are recalculated." }
+        { "layer": "Service", "file": "main/java/dev/plotnikov/jobradar/pipeline/PipelineService.java", "symbol": "method:reapplyFilters", "note": "AI scores are kept to save money; keyword scores are recalculated." },
+        { "layer": "Controller", "file": "main/java/dev/plotnikov/jobradar/settings/SettingsController.java", "symbol": "method:dailySearch", "note": "The daily search switch on the settings page." },
+        { "layer": "Scheduler", "file": "main/java/dev/plotnikov/jobradar/pipeline/PipelineScheduler.java", "symbol": "method:daily", "note": "Switched off: no collection and no AI calls; a manual run still works." },
+        { "layer": "Test", "file": "test/java/dev/plotnikov/jobradar/pipeline/PipelineSchedulerTest.java", "symbol": "method:dailySearchSkipsWhenSwitchedOff", "note": "" }
       ]
     },
     {
